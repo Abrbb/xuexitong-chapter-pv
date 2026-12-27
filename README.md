@@ -6,7 +6,7 @@
 ![platform](https://img.shields.io/badge/platform-Tampermonkey%20%7C%20Violentmonkey-green)
 ![license](https://img.shields.io/badge/license-NonCommercial-lightgrey)
 
-**© 2026 Abrbb（吴征）保留所有权利。本项目仅供个人免费使用，禁止任何形式的商业用途。**
+**© 2026 Abrbb 保留所有权利。本项目仅供个人免费使用，禁止任何形式的商业用途。**
 
 ## 它做什么
 
