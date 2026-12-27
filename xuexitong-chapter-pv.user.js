@@ -6,7 +6,7 @@
 // @downloadURL  https://raw.githubusercontent.com/Abrbb/xuexitong-chapter-pv/main/xuexitong-chapter-pv.user.js
 // @description  右下角悬浮面板显示章节学习次数 / 目标 / 进度条 / 章节进度 / 预计剩余时间，带开始、暂停、继续、停止；逐章整页进入任务点并静音起播视频，停留默认 35 秒计 1 次（停留时长可调，次数不增长时可调高试试），循环到目标自动停；自动刷新 enc、识别校验失败页、向本机 127.0.0.1:8765 上报运行状态；左下角小红标证明脚本已注入；3.13 支持多个学习通账号同时刷互不干扰（进度/锁按 courseid+cpi 隔离）、后台也点弹窗、视频掉线自愈、白屏重载、统计失败退避重试、报错页红条、清空跳过名单、日志导出、浅色深色、版本自检
 // @author       征 (Abrbb)
-// @copyright    2026 Abrbb（吴征）. All rights reserved. 版权所有，禁止商业用途
+// @copyright    2026 Abrbb. All rights reserved. 版权所有，禁止商业用途
 // @license      NonCommercial-1.0
 // @homepageURL  https://github.com/Abrbb/xuexitong-chapter-pv
 // @match        *://mooc1.chaoxing.com/mycourse/studentstudy*
