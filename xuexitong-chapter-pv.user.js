@@ -1,10 +1,10 @@
 // ==UserScript==
 // @name         学习通 · 章节学习次数冲量面板
 // @namespace    https://mooc1.chaoxing.com/
-// @version      3.13
+// @version      3.14
 // @updateURL    https://raw.githubusercontent.com/Abrbb/xuexitong-chapter-pv/main/xuexitong-chapter-pv.user.js
 // @downloadURL  https://raw.githubusercontent.com/Abrbb/xuexitong-chapter-pv/main/xuexitong-chapter-pv.user.js
-// @description  右下角悬浮面板显示章节学习次数 / 目标 / 进度条 / 章节进度 / 预计剩余时间，带开始、暂停、继续、停止；逐章整页进入任务点并静音起播视频，停留默认 35 秒计 1 次（停留时长 25~90 秒可调，次数不增长时可调高试试），目标次数默认 300、可改 1~9999，循环到目标自动停；自动刷新 enc、识别校验失败页、向本机 127.0.0.1:8765 上报运行状态；左下角小红标证明脚本已注入；3.13 支持多个学习通账号同时刷互不干扰（进度/锁按 courseid+cpi 隔离）、后台也点弹窗、视频掉线自愈、白屏重载、统计失败退避重试、报错页红条、清空跳过名单、日志导出、浅色深色、版本自检
+// @description  右下角悬浮面板显示章节学习次数 / 目标 / 进度条 / 章节进度 / 预计剩余时间，带开始、暂停、继续、停止；逐章整页进入任务点并静音起播视频，停留默认 35 秒计 1 次（停留时长 25~90 秒可调，次数不增长时可调高试试），目标次数默认 300、可改 1~9999，循环到目标自动停；自动刷新 enc、识别校验失败页、向本机 127.0.0.1:8765 上报运行状态；左下角小红标证明脚本已注入；3.14 支持多个学习通账号同时刷互不干扰（进度/锁按 courseid+cpi 隔离）、后台也点弹窗、视频掉线自愈、白屏重载、统计失败退避重试、报错页红条、清空跳过名单、日志导出、浅色深色、版本自检
 // @author       Abrbb
 // @copyright    2026 Abrbb. All rights reserved. 版权所有，禁止商业用途
 // @license      NonCommercial-1.0
@@ -30,7 +30,7 @@
 // ==/UserScript==
 
 // ============================================================================
-//  README · 学习通「章节学习次数」冲量面板  v3.13
+//  README · 学习通「章节学习次数」冲量面板  v3.14
 // ============================================================================
 //
 //  【它做什么】
@@ -66,7 +66,7 @@
 //    跳过 3 章        视频连续 2 次起不来、已被自动踢出轮转的章节数
 //    迷你条           点标题栏「—」收起后，标题变成 `227/300 · 还需 52 分` 一行小条，不挡页面
 //    日志抽屉         点标题栏「▤」展开最近 8 条运行日志，带「复制」「导出」
-//    v3.13 可更新     标题栏右侧绿色小标：远端脚本比本地新时才出现，点它去安装
+//    v3.14 可更新     标题栏右侧绿色小标：远端脚本比本地新时才出现，点它去安装
 //    琥珀色提示条     另一个标签正在跑时出现，「抢回来」可把运行权切到本标签
 //    [开始][暂停][继续][停止]   主控按钮
 //    ⚙               设置：改目标次数、单章停留秒数、重新获取 enc
@@ -127,7 +127,7 @@
 //
 //  【版本自检（3.12）】
 //    每天最多查一次 @updateURL 指向的远端脚本，比对 @version：
-//    远端更新就在面板标题栏右侧冒一个绿色小标 `v3.13 可更新`，点它直接开安装页。
+//    远端更新就在面板标题栏右侧冒一个绿色小标 `v3.14 可更新`，点它直接开安装页。
 //    查不到（没网 / 仓库没更新 / 被拦）就什么都不显示，不影响刷课。
 //
 //  【日志导出（3.12）】
@@ -147,6 +147,13 @@
 //    · 注意：同一个浏览器同一时间只能登录一个学习通账号（cookie 只有一份），
 //      真要两个账号同时刷，请用两个浏览器 / 两个浏览器配置（Profile）。
 //
+//  【v3.14 改了什么】
+//    · 预计剩余时间改成"值变了才写 DOM"（之前每秒重排一次，后台标签页白烧 CPU）。
+//    · 被踢到登录页 / 课程页被换成登录表单 → 识别为登录失效，红条 + 暂停，
+//      不再当成"白屏"去消耗 3 次重载机会。
+//    · 双击面板标题栏 = 复位到右下角（面板被拖出屏幕时不用再去控制台清 pv_pos）。
+//    · 仓库补上 CHANGELOG.md 与面板截图。
+//
 //  【v3.13 修了什么】
 //    · 后台标签页不再跳过弹窗守护（之前 `document.hidden` 直接 return，刷课都在后台，
 //      等于这个功能白给）。
@@ -162,7 +169,7 @@
 //      心跳重绘不再把日志滚动条拽回底部。
 //
 //  【不显示面板？按顺序查】
-//    1. 看屏幕左下角有没有红色小块「PV 3.13 已注入」：
+//    1. 看屏幕左下角有没有红色小块「PV 3.14 已注入」：
 //       有 → 脚本在跑，是页面不匹配或取数据失败（面板会写原因）；
 //       没有 → 脚本根本没被注入，看第 2 步。
 //    2. 篡改猴「已安装脚本」里本脚本是否「已启用」、是否有同名重复条目（只启用一个）。
@@ -217,7 +224,7 @@
       } catch (e) {}
     };
   })();
-  BADGE('PV 3.13 已注入 · 正在加载…', '#c62828');
+  BADGE('PV 3.14 已注入 · 正在加载…', '#c62828');
 
   const qs = new URLSearchParams(location.search);
   /* 顶层 localStorage 在个别浏览器配置下会抛错，统一包一层 */
@@ -570,12 +577,25 @@
   }
 
   /* ---------- 识别学习通的报错页 ---------- */
+  /* 被踢到登录页 / 课程页被换成登录表单：这不是"页面没加载"，别拿 3 次重载机会去撞 */
+  function kickedOut() {
+    try {
+      const h = location.hostname || '';
+      if (/^passport\d*\./.test(h) || /^i\.chaoxing\.com$/i.test(h)) return '被重定向到登录页（登录已失效）';
+      const skel = document.querySelector('#mainid, #chapterUl, .chapter_item, video, #lessonVideo, .videoArea');
+      if (!skel && document.querySelector('input[type=password]')) return '课程页被换成了登录表单（登录已失效）';
+    } catch (e) {}
+    return '';
+  }
+
   function pageErrs() {
     let t = '';
     try { t = ((document.body && document.body.innerText) || '').slice(0, 800); } catch (e) { return ''; }
     if (/enc\s*校验失败|校验失败/.test(t)) return 'enc 校验失败（登录会话变了）';
     if (/无效的参数/.test(t)) return '无效的参数（cpi 过期）';
     if (/请重新登录|登录已失效|未登录/.test(t)) return '登录已失效，请重新登录';
+    const k = kickedOut();
+    if (k) return k;
     return '';
   }
 
@@ -733,7 +753,8 @@
         S.auto = false;
         KS('auto', false);
         setState('error');
-        log('页面报错：' + bad + ' → 已暂停，请从首页重进课程');
+        if (/登录/.test(bad)) log('页面报错：' + bad + ' → 已暂停，不消耗重载次数；重新登录后回课程页点「继续」');
+        else log('页面报错：' + bad + ' → 已暂停，请从首页重进课程');
         return;
       }
       const ch = S.chapters[S.idx] || {};
@@ -879,23 +900,29 @@
     return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + hm;
   }
 
+  /* 只在文字/颜色真变了才写 DOM：后台标签页里每秒重排是白烧 CPU */
+  let etaTxt = '';
+  let etaCol = '';
+  function paintEta(txt, col) {
+    if (etaTxt !== txt) { el.eta.textContent = txt; etaTxt = txt; }
+    if (etaCol !== col) { el.eta.style.color = col; etaCol = col; }
+  }
+
   function renderEta() {
     if (!el.eta) return;
     const target = Number(S.target) || 0;
     if (target && (S.total || 0) >= target) {
-      el.eta.textContent = '已完成 · 不用再刷了';
-      el.eta.style.color = '#7ee0a8';
+      paintEta('已完成 · 不用再刷了', '#7ee0a8');
       return;
     }
-    el.eta.style.color = '#8ab4f8';
-    if (!S.total) { el.eta.textContent = '预计 --（还没取到次数）'; return; }
+    if (!S.total) { paintEta('预计 --（还没取到次数）', '#8ab4f8'); return; }
     const left = Math.max(0, target - (S.total || 0));
     const sec = etaSeconds();
     const speed = S.rate > 0 ? ' · 约 ' + (S.rate * 60).toFixed(1) + ' 次/分' : '';
     let tail = '';
     if (S.state === 'running') tail = ' · 约 ' + fmtClock(Date.now() + sec * 1000) + ' 结束';
     else if (S.state === 'paused') tail = ' · 暂停中';
-    el.eta.textContent = '预计还需 ' + fmtDur(sec) + '（剩 ' + left + ' 次' + speed + '）' + tail;
+    paintEta('预计还需 ' + fmtDur(sec) + '（剩 ' + left + ' 次' + speed + '）' + tail, '#8ab4f8');
   }
 
   /* ---------- 达标动作：提示音 + 标题 + 可选关标签页 ---------- */
@@ -955,7 +982,7 @@
   /* ---------- 版本自检（每天最多查一次远端 @version） ---------- */
   const UPD = {
     url: 'https://raw.githubusercontent.com/Abrbb/xuexitong-chapter-pv/main/xuexitong-chapter-pv.user.js',
-    cur: '3.13',
+    cur: '3.14',
     newer: '',
     vnum(v) {
       const m = String(v || '').trim().split('.').map((x) => parseInt(x, 10) || 0);
@@ -1379,6 +1406,16 @@
       e.preventDefault();
       e.stopPropagation();
     });
+    /* 双击标题栏 = 面板跑出屏幕时的救命键（不用再去控制台清 pv_pos） */
+    hd.addEventListener('dblclick', (e) => {
+      if (e.target.id === 'pv-min' || e.target.id === 'pv-gear') return;
+      LS.del('pos');
+      host.style.left = '';
+      host.style.top = '';
+      host.style.right = '';
+      host.style.bottom = '';
+      log('面板位置已复位到右下角');
+    });
     document.addEventListener('mousemove', (e) => {
       if (resizing) {
         const w = Math.min(Math.max(220, startW + (e.clientX - startX)), Math.min(520, vw() - 16));
@@ -1538,8 +1575,8 @@
     try {
       mount();
       BADGE('');
-      console.log('[PV v3.13] mounted', { url: location.href, auto: S.auto, idx: S.idx, cycle: S.cycle, enc: !!CFG.enc, cpi: CFG.cpi });
-      beacon('boot', { ver: '3.13', auto: S.auto ? 1 : 0, cpi: CFG.cpi ? 1 : 0, enc: CFG.enc ? 1 : 0, ch: CFG.chapterId || '', idx: S.idx });
+      console.log('[PV v3.14] mounted', { url: location.href, auto: S.auto, idx: S.idx, cycle: S.cycle, enc: !!CFG.enc, cpi: CFG.cpi });
+      beacon('boot', { ver: '3.14', auto: S.auto ? 1 : 0, cpi: CFG.cpi ? 1 : 0, enc: CFG.enc ? 1 : 0, ch: CFG.chapterId || '', idx: S.idx });
       const bad0 = pageErrs();
       if (bad0) {
         log('当前是学习通报错页：' + bad0);
@@ -1612,14 +1649,14 @@
         await autoStep();
       }
     } catch (e) {
-      console.error('[PV v3.13] fatal', e);
-      try { BADGE('PV 3.13 启动失败：' + ((e && e.message) || e), '#8e0000'); } catch (_) {}
+      console.error('[PV v3.14] fatal', e);
+      try { BADGE('PV 3.14 启动失败：' + ((e && e.message) || e), '#8e0000'); } catch (_) {}
       try { log('启动失败：' + ((e && e.message) || e)); } catch (_) {}
     }
   })();
   } catch (err) {
     /* 同步阶段就出错（例如存储被禁）时，也要在页面上留下可见痕迹 */
-    try { BADGE('PV 3.13 脚本出错：' + ((err && err.message) || err), '#8e0000'); } catch (_) {}
-    try { console.error('[PV v3.13] fatal-sync', err); } catch (_) {}
+    try { BADGE('PV 3.14 脚本出错：' + ((err && err.message) || err), '#8e0000'); } catch (_) {}
+    try { console.error('[PV v3.14] fatal-sync', err); } catch (_) {}
   }
 })();
