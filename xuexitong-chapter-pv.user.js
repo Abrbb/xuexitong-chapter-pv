@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name         学习通 · 章节学习次数冲量面板（目标 300）
+// @name         学习通 · 章节学习次数冲量面板
 // @namespace    https://mooc1.chaoxing.com/
 // @version      3.13
 // @updateURL    https://raw.githubusercontent.com/Abrbb/xuexitong-chapter-pv/main/xuexitong-chapter-pv.user.js
