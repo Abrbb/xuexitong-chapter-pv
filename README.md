@@ -4,7 +4,9 @@
 
 ![version](https://img.shields.io/badge/version-3.13-blue)
 ![platform](https://img.shields.io/badge/platform-Tampermonkey%20%7C%20Violentmonkey-green)
-![license](https://img.shields.io/badge/license-MIT-lightgrey)
+![license](https://img.shields.io/badge/license-NonCommercial-lightgrey)
+
+**© 2026 Abrbb（吴征）保留所有权利。本项目仅供个人免费使用，禁止任何形式的商业用途。**
 
 ## 它做什么
 
@@ -160,6 +162,22 @@
 - 脚本会模拟人工学习行为，可能违反平台用户协议；由此产生的后果（成绩无效、账号处罚等）由使用者自行承担。
 - 作者不对因使用本项目造成的任何直接或间接损失负责。
 
-## License
+## 版权与使用限制
 
-[MIT](./LICENSE)
+**Copyright © 2026 Abrbb（吴征）. All rights reserved. 保留所有权利。**
+
+本项目的著作权归作者所有。允许你做的：
+
+- 个人学习、研究与自用；
+- fork、修改后**自己用**，但必须保留本版权声明与许可全文；
+- 非商业地把原版链接转发给别人（保留作者与来源，不附带任何收费）。
+
+**禁止商业用途**，包括但不限于：
+
+- 售卖、付费分发、以本项目作为付费商品或付费课程的组成部分；
+- 放进任何订阅制 / 会员制 / 广告变现 / 打赏收费的产品或服务；
+- 作为「代刷课」「代刷学习次数」等收费服务的工具或卖点；
+- 企业内部用于经营目的，或二次销售、打包转售；
+- 删除、隐藏、篡改本项目中的版权标识、作者署名与许可声明后再分发。
+
+完整条款见 [LICENSE](./LICENSE)（非商业许可 1.0）。违反本许可即自动终止授权，须立即停止使用并删除全部副本。

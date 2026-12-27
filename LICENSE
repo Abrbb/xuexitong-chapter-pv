@@ -1,21 +1,67 @@
-MIT License
+学习通 · 章节学习次数冲量面板 — 非商业许可协议 v1.0
+XueXiTong Chapter-Visit Counter Panel — Non-Commercial License v1.0
 
-Copyright (c) 2026 Abrbb
+Copyright (c) 2026 Abrbb（吴征）. All rights reserved. 保留所有权利。
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+本协议适用于本项目仓库内的全部内容，包括用户脚本（.user.js）、README 文档及其他随附文件。
+以中文版本为准。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+------------------------------------------------------------------------
+一、著作权归属
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+本项目的著作权（包括但不限于源代码、文档、界面设计与文案）全部归作者
+Abrbb（吴征）所有，受《中华人民共和国著作权法》及相关国际公约保护。
+本协议不是著作权转让，仅在你遵守以下全部条款的前提下授予有限许可。
+
+------------------------------------------------------------------------
+二、授予的许可（你可以做的）
+
+1. 免费下载、安装本脚本，在你自己已登录、你有权访问的账号与课程上个人使用。
+2. 为个人学习、研究与技术交流之目的阅读、fork、修改本项目源代码，修改后的
+   版本仅限本人非商业使用。
+3. 在保留作者署名、本协议全文与原始仓库链接的前提下，非商业地转发或分享
+   原版（或你的非商业修改版）。
+4. 在论文、作业、博客等作品中引用本项目，注明作者与来源链接。
+
+上述许可为全球范围、免费、非独占，且不可转让。
+
+------------------------------------------------------------------------
+三、明确禁止的行为（不得做的）
+
+1. 任何形式的商业用途，包括但不限于：
+   a) 出售、出租、付费分发本脚本或其修改版；
+   b) 将本脚本或其修改版作为付费商品、付费课程、付费社群、付费教程的
+      组成部分或附赠内容；
+   c) 集成到任何以订阅、会员、广告、打赏、付费解锁等方式变现的产品或
+      服务中；
+   d) 作为「代刷课」「代刷学习次数」「代看视频」等收费服务的工具、卖点或
+      宣传素材；
+   e) 在企业、机构内部用于任何经营目的或收费业务。
+2. 二次销售、打包转售、以本项目为基础提供收费托管服务。
+3. 删除、隐藏、篡改本项目中的版权标识、作者署名、本协议或来源链接后再
+   分发；或以任何方式暗示作者为你的产品背书。
+4. 将本项目用于违反所在平台用户协议、侵犯他人账号或数据的用途。
+
+------------------------------------------------------------------------
+四、免责声明
+
+本项目按「现状」（AS IS）提供，不附带任何明示或默示担保，包括但不限于
+适销性、特定用途适用性与不侵权担保。作者不对使用或无法使用本项目造成的
+任何直接、间接、附带或后果性损失承担责任。使用本项目所产生的全部风险与
+后果（包括成绩认定、账号处罚等）由使用者自行承担。
+
+------------------------------------------------------------------------
+五、许可终止
+
+你一旦违反本协议任一条款，本协议授予的全部许可立即自动终止，无需另行通知。
+终止后你须立即停止使用本项目，并删除你持有的全部副本及其衍生版本。
+
+------------------------------------------------------------------------
+六、其他
+
+1. 本协议未尽事宜，适用中华人民共和国法律。
+2. 作者保留随时发布新版许可协议的权利；新版协议自仓库提交之日起对后续
+   使用生效。
+3. 如需商业授权，请通过仓库 Issues 联系作者另行协商书面许可。
+
+项目地址：https://github.com/Abrbb/xuexitong-chapter-pv
