@@ -1,7 +1,6 @@
 # 学习通 · 章节学习次数冲量面板
 
-> 一个跑在浏览器里的篡改猴（Tampermonkey）用户脚本：在你自己的学习通课程页右下角挂一个小面板，自动逐章进入任务点并停留计时，把「章节学习次数」刷到你设的次数。**目标次数（默认 300，可填 1~9999）和每章停留秒数（默认 35，可填 25~90）都在面板里随时可改，不是写死的。**
-
+> 一个跑在浏览器里的篡改猴（Tampermonkey）用户脚本：在你自己的学习通课程页右下角挂一个小面板，自动逐章进入任务点并停留计时，把「章节学习次数」刷到你设的次数。
 ![version](https://img.shields.io/badge/version-3.13-blue)
 ![platform](https://img.shields.io/badge/platform-Tampermonkey%20%7C%20Violentmonkey-green)
 ![license](https://img.shields.io/badge/license-NonCommercial-lightgrey)
